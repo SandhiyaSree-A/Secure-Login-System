@@ -1,0 +1,436 @@
+/* ═══════════════════════════════════════════════════
+   SecureAuthX  –  Vibrant Design System
+   ═══════════════════════════════════════════════════ */
+
+/* ── Palette ──────────────────────────────────────── */
+:root {
+  --primary:        #6c3cff;
+  --primary-dark:   #4f22d1;
+  --primary-light:  #ede8ff;
+  --accent:         #00c4a7;
+  --accent-dark:    #009e86;
+  --danger:         #ff4b6e;
+  --danger-dark:    #d9184a;
+  --success:        #22c55e;
+  --success-dark:   #16a34a;
+  --warning:        #f59e0b;
+  --bg:             #f0f4ff;
+  --card:           #ffffff;
+  --text:           #1e1e2e;
+  --muted:          #6b7280;
+  --border:         #e5e7f0;
+  --shadow:         0 8px 32px rgba(108,60,255,.12);
+  --radius:         14px;
+}
+
+/* ── Reset / Base ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(108,60,255,.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,196,167,.08) 0%, transparent 60%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+/* ── Auth Card (login / register) ─────────────────── */
+.container {
+  width: min(420px, 94vw);
+  margin: 64px auto;
+  background: var(--card);
+  padding: 38px 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* ── Brand header ─────────────────────────────────── */
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brand .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 16px;
+  font-size: 26px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(108,60,255,.35);
+}
+
+h1, h2 {
+  text-align: center;
+  color: var(--text);
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+h2 { font-size: 1.5rem; }
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 24px;
+}
+
+/* ── Labels ───────────────────────────────────────── */
+label {
+  display: block;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+/* ── Inputs ───────────────────────────────────────── */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 12px 11px 38px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: .95rem;
+  color: var(--text);
+  background: #fafbff;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108,60,255,.15);
+  background: #fff;
+}
+
+input.valid   { border-color: var(--success); }
+input.invalid { border-color: var(--danger); }
+
+.field-hint {
+  font-size: .78rem;
+  margin-top: 4px;
+  min-height: 16px;
+  color: var(--muted);
+}
+.field-hint.error   { color: var(--danger); }
+.field-hint.ok      { color: var(--success); }
+
+/* ── Password strength bar ────────────────────────── */
+.strength-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.strength-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .35s, background .35s;
+  width: 0%;
+}
+
+/* ── Buttons ──────────────────────────────────────── */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform .15s, box-shadow .15s, background .2s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(108,60,255,.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108,60,255,.45);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255,75,110,.3);
+}
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255,75,110,.45);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 11px;
+}
+.btn-outline:hover {
+  background: var(--primary-light);
+}
+
+/* ── Links ────────────────────────────────────────── */
+a { color: var(--primary); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; }
+.mt-8  { margin-top: 8px; }
+
+/* ── Flash Messages ───────────────────────────────── */
+.flash {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.flash.error {
+  background: #fff0f3;
+  color: var(--danger-dark);
+  border: 1px solid #ffccd7;
+}
+.flash.success {
+  background: #f0fdf4;
+  color: var(--success-dark);
+  border: 1px solid #bbf7d0;
+}
+.flash.info {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid #c4b5fd;
+}
+
+/* ── Dashboard layout ─────────────────────────────── */
+.dash-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* top nav bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  padding: 14px 28px;
+  box-shadow: 0 2px 12px rgba(108,60,255,.08);
+  border-bottom: 2px solid var(--primary-light);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.topbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.topbar .logo span { font-size: 22px; }
+
+/* welcome banner */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  color: #fff;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.welcome-banner .avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.welcome-banner h1 {
+  color: #fff;
+  text-align: left;
+  margin: 0 0 4px;
+  font-size: 1.55rem;
+}
+.welcome-banner p { margin: 0; opacity: .85; font-size: .92rem; }
+
+/* ── Stats grid ───────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.stat-icon.purple { background: var(--primary-light); }
+.stat-icon.green  { background: #dcfce7; }
+.stat-icon.red    { background: #ffe4ea; }
+.stat-icon.blue   { background: #dbeafe; }
+
+.stat-label { font-size: .78rem; color: var(--muted); margin-bottom: 2px; }
+.stat-value { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+
+/* ── Section cards ────────────────────────────────── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  background: #fafbff;
+}
+.card-body { padding: 20px 22px; }
+
+/* ── Table ────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+
+table th {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #fff;
+  padding: 12px 16px;
+  font-size: .85rem;
+  text-align: left;
+  letter-spacing: .03em;
+}
+table th:first-child { border-radius: 0; }
+
+table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: .88rem;
+  color: var(--text);
+}
+table tr:last-child td { border-bottom: none; }
+table tr:nth-child(even) td { background: #f8f9ff; }
+table tr:hover td { background: var(--primary-light); transition: background .15s; }
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.badge-success { background: #dcfce7; color: var(--success-dark); }
+.badge-danger  { background: #ffe4ea; color: var(--danger-dark); }
+
+/* ── Security tips panel ──────────────────────────── */
+.tips-list { list-style: none; margin: 0; padding: 0; }
+.tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .88rem;
+  color: var(--muted);
+}
+.tips-list li:last-child { border-bottom: none; }
+.tips-list .tip-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Account info grid ────────────────────────────── */
+.info-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { font-weight: 600; color: var(--muted); min-width: 120px; }
+.info-value { color: var(--text); }
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 600px) {
+  .topbar  { padding: 12px 16px; }
+  .dash-wrap { padding: 20px 12px; }
+  .welcome-banner { padding: 20px 18px; }
+  table th, table td { padding: 9px 10px; }
+}

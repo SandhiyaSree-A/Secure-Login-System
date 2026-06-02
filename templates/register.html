@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureAuthX – Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="brand">
+    <div class="icon">🛡️</div>
+    <h2>Create Account</h2>
+    <p class="subtitle">Join SecureAuthX – it's free</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">
+          {{ '⚠️' if category == 'error' else '✅' }} {{ msg }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" id="regForm" novalidate>
+
+    <label for="username">Username</label>
+    <div class="input-wrapper">
+      <span class="input-icon">👤</span>
+      <input type="text" id="username" name="username"
+             placeholder="Choose a username" required autocomplete="username">
+    </div>
+    <div class="field-hint" id="username-hint"></div>
+
+    <label for="email">Email Address</label>
+    <div class="input-wrapper">
+      <span class="input-icon">📧</span>
+      <input type="email" id="email" name="email"
+             placeholder="you@example.com" required autocomplete="email">
+    </div>
+    <div class="field-hint" id="email-hint"></div>
+
+    <label for="password">Password</label>
+    <div class="input-wrapper">
+      <span class="input-icon">🔒</span>
+      <input type="password" id="password" name="password"
+             placeholder="Create a strong password" required autocomplete="new-password">
+    </div>
+    <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+    <div class="field-hint" id="password-hint"></div>
+
+    <div class="mt-16"></div>
+    <button type="submit" class="btn btn-primary">Create Account →</button>
+
+  </form>
+
+  <p class="text-center mt-16">
+    Already have an account? <a href="/login">Sign in</a>
+  </p>
+
+</div>
+
+<script>
+/* ── Real-time email validation ────────────── */
+const emailEl  = document.getElementById('email');
+const emailHint = document.getElementById('email-hint');
+const emailRe  = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+
+function validateEmail() {
+  const v = emailEl.value.trim();
+  if (!v) {
+    emailHint.textContent = 'Email is required.';
+    emailHint.className   = 'field-hint error';
+    emailEl.className     = 'invalid';
+    return false;
+  }
+  if (!emailRe.test(v)) {
+    emailHint.textContent = 'Please enter a valid email (e.g. user@example.com).';
+    emailHint.className   = 'field-hint error';
+    emailEl.className     = 'invalid';
+    return false;
+  }
+  emailHint.textContent = '✓ Looks good!';
+  emailHint.className   = 'field-hint ok';
+  emailEl.className     = 'valid';
+  return true;
+}
+
+emailEl.addEventListener('input', validateEmail);
+emailEl.addEventListener('blur',  validateEmail);
+
+/* ── Real-time password strength ───────────── */
+const pwEl       = document.getElementById('password');
+const pwHint     = document.getElementById('password-hint');
+const fillEl     = document.getElementById('strength-fill');
+
+const rules = [
+  { re: /.{8,}/,                label: 'at least 8 characters' },
+  { re: /[A-Z]/,                label: 'an uppercase letter' },
+  { re: /[a-z]/,                label: 'a lowercase letter' },
+  { re: /[0-9]/,                label: 'a digit' },
+  { re: /[!@#$%^&*()\-_=+\[\]{};:'",.<>?\/\\|`~]/, label: 'a special character' },
+];
+
+const colors = ['#ff4b6e','#f97316','#f59e0b','#22c55e','#6c3cff'];
+const labels = ['Very Weak','Weak','Fair','Strong','Very Strong'];
+
+function validatePassword() {
+  const v    = pwEl.value;
+  const pass = rules.filter(r => r.re.test(v));
+  const score = pass.length;
+
+  fillEl.style.width      = `${score * 20}%`;
+  fillEl.style.background = colors[score - 1] || 'transparent';
+
+  if (!v) {
+    pwHint.textContent = '';
+    pwHint.className   = 'field-hint';
+    pwEl.className     = '';
+    return false;
+  }
+
+  const missing = rules.filter(r => !r.re.test(v)).map(r => r.label);
+  if (missing.length) {
+    pwHint.textContent = `Needs: ${missing[0]}.`;
+    pwHint.className   = 'field-hint error';
+    pwEl.className     = 'invalid';
+    return false;
+  }
+
+  pwHint.textContent = `✓ ${labels[score - 1]} password`;
+  pwHint.className   = 'field-hint ok';
+  pwEl.className     = 'valid';
+  return true;
+}
+
+pwEl.addEventListener('input', validatePassword);
+pwEl.addEventListener('blur',  validatePassword);
+
+/* ── Username ───────────────────────────────── */
+const unEl   = document.getElementById('username');
+const unHint = document.getElementById('username-hint');
+function validateUsername() {
+  const v = unEl.value.trim();
+  if (!v) {
+    unHint.textContent = 'Username is required.';
+    unHint.className   = 'field-hint error';
+    unEl.className     = 'invalid';
+    return false;
+  }
+  if (v.length < 3) {
+    unHint.textContent = 'Username must be at least 3 characters.';
+    unHint.className   = 'field-hint error';
+    unEl.className     = 'invalid';
+    return false;
+  }
+  unHint.textContent = '✓ Looks good!';
+  unHint.className   = 'field-hint ok';
+  unEl.className     = 'valid';
+  return true;
+}
+unEl.addEventListener('input', validateUsername);
+unEl.addEventListener('blur',  validateUsername);
+
+/* ── Form submit guard ──────────────────────── */
+document.getElementById('regForm').addEventListener('submit', e => {
+  const ok = validateUsername() & validateEmail() & validatePassword();
+  if (!ok) e.preventDefault();
+});
+</script>
+
+</body>
+</html>

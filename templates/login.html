@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureAuthX – Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="brand">
+    <div class="icon">🔐</div>
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to your SecureAuthX account</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">
+          {{ '⚠️' if category == 'error' else '✅' }} {{ msg }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" id="loginForm" novalidate>
+
+    <label for="username">Username</label>
+    <div class="input-wrapper">
+      <span class="input-icon">👤</span>
+      <input type="text" id="username" name="username"
+             placeholder="Enter your username" required autocomplete="username">
+    </div>
+    <div class="field-hint" id="username-hint"></div>
+
+    <label for="password">Password</label>
+    <div class="input-wrapper">
+      <span class="input-icon">🔒</span>
+      <input type="password" id="password" name="password"
+             placeholder="Enter your password" required autocomplete="current-password">
+    </div>
+    <div class="field-hint" id="password-hint"></div>
+
+    <div class="mt-8"></div>
+    <button type="submit" class="btn btn-primary">Sign In →</button>
+
+  </form>
+
+  <p class="text-center mt-16">
+    Don't have an account? <a href="/register">Create one</a>
+  </p>
+
+</div>
+
+<script>
+  const usernameEl = document.getElementById('username');
+  const passwordEl = document.getElementById('password');
+
+  usernameEl.addEventListener('blur', () => {
+    const hint = document.getElementById('username-hint');
+    if (!usernameEl.value.trim()) {
+      hint.textContent = 'Username is required.';
+      hint.className = 'field-hint error';
+      usernameEl.className = 'invalid';
+    } else {
+      hint.textContent = '';
+      usernameEl.className = 'valid';
+    }
+  });
+
+  passwordEl.addEventListener('blur', () => {
+    const hint = document.getElementById('password-hint');
+    if (!passwordEl.value) {
+      hint.textContent = 'Password is required.';
+      hint.className = 'field-hint error';
+      passwordEl.className = 'invalid';
+    } else {
+      hint.textContent = '';
+      passwordEl.className = 'valid';
+    }
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    let ok = true;
+    if (!usernameEl.value.trim()) {
+      document.getElementById('username-hint').textContent = 'Username is required.';
+      document.getElementById('username-hint').className = 'field-hint error';
+      usernameEl.className = 'invalid';
+      ok = false;
+    }
+    if (!passwordEl.value) {
+      document.getElementById('password-hint').textContent = 'Password is required.';
+      document.getElementById('password-hint').className = 'field-hint error';
+      passwordEl.className = 'invalid';
+      ok = false;
+    }
+    if (!ok) e.preventDefault();
+  });
+</script>
+
+</body>
+</html>
